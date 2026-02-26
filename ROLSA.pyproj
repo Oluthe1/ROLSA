@@ -31,6 +31,15 @@
   <ItemGroup>
     <Content Include="requirements.txt" />
     <Content Include="static\3rd.png" />
+    <Content Include="static\3rd.svg" />
+    <Content Include="static\clean-energy-advantages-disadvantages.jpg" />
+    <Content Include="static\givench.jpeg" />
+    <Content Include="static\index.css" />
+    <Content Include="static\istockphoto-1524463208-612x612.jpg" />
+    <Content Include="static\solar 2.png" />
+    <Content Include="static\solar stuff.jpg" />
+    <Content Include="static\walls2.jpg" />
+    <Content Include="static\wallspls.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="static\" />
