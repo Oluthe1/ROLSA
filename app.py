@@ -37,13 +37,14 @@ def generate_self_signed_cert(cert_file='ssl_cert.pem', key_file='ssl_key.pem'):
 
 
 
-@app.route('/home')
-def hello():
-    """Renders a sample page."""
-    return "Hello World!"
+
 @app.route('/')
 def home():
     return render_template('home.html')
+
+@app.route('/products')
+def products():
+    return render_template('products.html')
 
 if __name__ == '__main__':
     generate_self_signed_cert()

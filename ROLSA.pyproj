@@ -40,6 +40,8 @@
     <Content Include="static\solar stuff.jpg" />
     <Content Include="static\walls2.jpg" />
     <Content Include="static\wallspls.jpg" />
+    <Content Include="templates\base.html" />
+    <Content Include="templates\products.html" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="static\" />
