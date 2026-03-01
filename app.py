@@ -1,10 +1,16 @@
-"""
+﻿"""
 This script runs the application using a development server.
 It contains the definition of routes and views for the application.
 """
-from flask import Flask, render_template, request
-app = Flask(__name__)
+from flask import Flask, render_template, request, redirect, url_for, flash
+import os
+import csv
+import datetime
 from OpenSSL import crypto
+
+app = Flask(__name__)
+# simple secret for flashing; override via environment in production
+app.secret_key = os.environ.get('SECRET_KEY', 'dev_secret_key')
 
 # Make the WSGI interface available at the top level so wfastcgi can get it.
 wsgi_app = app.wsgi_app
@@ -46,9 +52,57 @@ def home():
 def products():
     return render_template('products.html')
 
+@app.route('/books')
+def books():
+    return render_template('books.html')
+
+@app.route('/ener')
+def ener():
+    return render_template('EC.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/contact', methods=['GET', 'POST'])
+def contact():
+    if request.method == 'POST':
+        name = (request.form.get('name') or '').strip()
+        email = (request.form.get('email') or '').strip()
+        message = (request.form.get('message') or '').strip()
+
+        # basic validation
+        if not name or not email or not message:
+            flash('Please fill in all fields.', 'danger')
+            return render_template('contact.html', form=request.form)
+
+        if '@' not in email or len(email) < 5:
+            flash('Please enter a valid email address.', 'danger')
+            return render_template('contact.html', form=request.form)
+
+        # persist message (append to CSV) using UTF-8 encoding
+        try:
+            os.makedirs('data', exist_ok=True)
+            with open(os.path.join('data', 'contacts.csv'), 'a', encoding='utf-8', newline='') as f:
+                writer = csv.writer(f)
+                writer.writerow([datetime.datetime.utcnow().isoformat(), name, email, message])
+        except Exception as ex:
+            # log the error server-side and inform the user
+            print('Failed to save contact message:', ex)
+            flash('An internal error occurred. Please try again later.', 'danger')
+            return render_template('contact.html', form=request.form)
+
+        flash('Thanks — your message was received.', 'success')
+        return redirect(url_for('contact'))
+
+    return render_template('contact.html')
+
+@app.route('/crying')
+def nawa():
+    return render_template('bookog.html')
+
 if __name__ == '__main__':
     generate_self_signed_cert()
-    import os
     HOST = os.environ.get('SERVER_HOST', 'localhost')
     try:
         PORT = int(os.environ.get('SERVER_PORT', '5555'))

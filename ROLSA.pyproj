@@ -16,6 +16,7 @@
     <SuppressCollectPythonCloudServiceFiles>true</SuppressCollectPythonCloudServiceFiles>
     <Name>ROLSA</Name>
     <RootNamespace>ROLSA</RootNamespace>
+    <InterpreterId>MSBuild|env|$(MSBuildProjectFullPath)</InterpreterId>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -38,14 +39,33 @@
     <Content Include="static\istockphoto-1524463208-612x612.jpg" />
     <Content Include="static\solar 2.png" />
     <Content Include="static\solar stuff.jpg" />
+    <Content Include="static\waaaaa.png" />
     <Content Include="static\walls2.jpg" />
     <Content Include="static\wallspls.jpg" />
+    <Content Include="templates\about.html" />
     <Content Include="templates\base.html" />
+    <Content Include="templates\bookgpt.html" />
+    <Content Include="templates\bookog.html" />
+    <Content Include="templates\books.html" />
+    <Content Include="templates\contact.html" />
+    <Content Include="templates\EC.html" />
+    <Content Include="templates\home.html" />
     <Content Include="templates\products.html" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="static\" />
     <Folder Include="templates\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Interpreter Include="env\">
+      <Id>env</Id>
+      <Version>3.9</Version>
+      <Description>env (Python 3.9 (64-bit))</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+      <Architecture>X64</Architecture>
+    </Interpreter>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.Web.targets" />
   <!-- Specify pre- and post-build commands in the BeforeBuild and 
